@@ -51,11 +51,12 @@ async function fetchPost(id: string): Promise<PostDetail | null> {
 }
 
 export async function generateMetadata({
-  params,
+  params
 }: {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }) {
-  const post = await fetchPost(params.id);
+  const IdParams=await params
+  const post = await fetchPost(IdParams.id);
 
   if (!post) {
     return {
@@ -72,9 +73,10 @@ export async function generateMetadata({
 export default async function PostPage({
   params,
 }: {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }) {
-  const post = await fetchPost(params.id);
+  const IdParams=await params
+  const post = await fetchPost(IdParams.id);
 
   if (!post) {
     notFound();
@@ -84,6 +86,7 @@ export default async function PostPage({
     post.reactions && typeof post.reactions.likes === "number"
       ? `${post.reactions.likes} likes`
       : "Reactions unavailable";
+      console.log(post.id)
 
   return (
     <main className="mx-auto flex min-h-screen max-w-3xl flex-col gap-6 px-6 py-10">
